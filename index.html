@@ -579,6 +579,173 @@
         .secteur ul { display: flex; flex-wrap: wrap; gap: 0 20px; align-content: start; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--border); list-style: none; }
         .secteur li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
         @media (hover: hover) { .secteur li a:hover { color: var(--accent-ink); } }
+
+        /* ===== MISE EN PAGE PRO ===== */
+        :root { --section: clamp(64px, 8.5vw, 128px); --nuit: #0b2440; }
+        .section-title { font-weight: 750; letter-spacing: -.032em; line-height: 1.06; }
+        .header-top { display: none; }
+        .main-nav a { position: relative; }
+
+        /* ACCUEIL */
+        .hero-pro .hero-badges { gap: 10px 28px; }
+        .bref { position: relative; z-index: 2; background: var(--nuit); }
+        .bref-grille { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; }
+        .bref-grille a { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px; padding: 24px clamp(16px, 2vw, 28px) 22px; border-left: 1px solid var(--border); color: var(--primary); transition: background-color .18s; }
+        .bref-grille a:first-child { border-left: 0; }
+        .bref-grille span { grid-column: 1 / -1; font-weight: 650; line-height: 1.3; }
+        .bref-grille small { font-size: .9375rem; color: var(--text-light); }
+        .bref-grille b { font-size: 1.625rem; font-weight: 750; letter-spacing: -.03em; line-height: 1.1; white-space: nowrap; }
+
+        /* LISTES */
+        .urg { padding-block: var(--section); }
+        .urg-grille, .tarif { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(40px, 7vw, 112px); align-items: start; }
+        .urg-liste, .lignes { border-top: 2px solid var(--primary); }
+        .urg-liste li, .ligne { position: relative; border-bottom: 1px solid var(--border); transition: background-color .18s; }
+        .urg-liste li { display: grid; grid-template-columns: 1fr 24px; gap: 4px 20px; align-items: center; padding: 20px 0; }
+        .urg-liste h3, .ligne h3 { font-size: 1.25rem; letter-spacing: -.015em; line-height: 1.25; color: var(--primary); }
+        .urg-liste p, .ligne div p { color: var(--text-light); }
+        .urg-liste p { grid-row: 2; }
+        .urg-liste svg { grid-column: 2; grid-row: 1 / span 2; }
+        .urg-liste svg, .ligne > svg { width: 24px; height: 24px; color: var(--accent-ink); transition: transform .18s; }
+        .urg-liste h3 a::after, .ligne h3 a::after { content: ""; position: absolute; inset: 0; }
+        .urg .danger { grid-column: 1 / -1; margin-top: clamp(8px, 2vw, 24px); }
+
+        /* SERVICES ET PRIX */
+        .services-section { background: var(--bg-alt); }
+        .tarif-tete { position: sticky; top: 112px; }
+        .tarif-tete .btn-outline-dark { margin-top: 24px; }
+        .tarif-suite { margin-top: clamp(64px, 8vw, 112px); scroll-margin-top: 48px; }
+        .ligne { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto 24px; gap: 4px 22px; align-items: center; padding: 16px 0; }
+        .ligne > img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; }
+        .ligne-prix { text-align: right; font-size: .9375rem; line-height: 1.3; color: var(--text-light); }
+        .ligne-prix strong { display: block; font-size: 1.5rem; font-weight: 750; letter-spacing: -.025em; color: var(--primary); white-space: nowrap; }
+        .marques { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 32px; margin-top: clamp(56px, 7vw, 96px); }
+        .marques p { font-weight: 650; color: var(--primary); }
+        .marques ul { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+        .marques li { font-weight: 700; letter-spacing: .01em; color: #5c6b7a; }
+
+        /* LE DEPARTEMENT */
+        .local { background: var(--nuit); color: #fff; }
+        .local > .container { padding-block: var(--section); }
+        .local .section-title { color: #fff; max-width: 20ch; }
+        .local .section-subtitle { color: #c3d1de; }
+        .local-grille { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(32px, 5vw, 80px); align-items: center; }
+        .carte { width: 100%; height: auto; max-height: 600px; margin-top: clamp(28px, 3.5vw, 52px); overflow: visible; }
+        .carte .p { display: none; }
+        .bl { display: block; }
+        .carte .terre { fill: #16395f; stroke: #3b638d; stroke-width: 1.5; stroke-linejoin: round; }
+        .carte circle { fill: #fff; transition: fill .18s; }
+        .carte .halo { fill: var(--accent-light); opacity: 0; transition: opacity .18s; }
+        .carte text { font-size: 17px; font-weight: 650; fill: #fff; paint-order: stroke; stroke: #16395f; stroke-width: 4px; stroke-linejoin: round; }
+        .carte .discret text { opacity: 0; }
+        .carte .discret circle:not(.halo) { fill: #a9c0d6; }
+        .carte:has(.on) g:not(.on) text { opacity: .25; }
+        .carte:has(.on) .discret:not(.on) text { opacity: 0; }
+        .carte .on text { opacity: 1; }
+        .carte .on .halo { opacity: .45; }
+        .local .secteurs { display: block; margin: 0; }
+        .local .secteur { display: block; padding: 26px 0; border: 0; border-top: 1px solid rgba(255,255,255,.2); border-radius: 0; background: none; }
+        .local .secteur:last-child { padding-bottom: 0; }
+        .local .secteur h3 { color: #fff; }
+        .local .secteur p { margin: 8px 0 8px; color: #c3d1de; }
+        .local .secteur ul { padding: 0; border: 0; }
+        .local .secteur li a { color: #fff; }
+
+        /* ETAPES */
+        .process-section { background: #fff; }
+        .etapes-pro { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px clamp(20px, 2.6vw, 40px); margin-top: clamp(32px, 4vw, 56px); list-style: none; counter-reset: p; }
+        .etapes-pro li { counter-increment: p; padding-top: 22px; border-top: 2px solid var(--primary); }
+        .etapes-pro li::before { content: counter(p); display: block; font-size: clamp(2.75rem, 2rem + 2.4vw, 4.25rem); font-weight: 800; line-height: 1; letter-spacing: -.05em; color: var(--accent-ink); }
+        .etapes-pro h3 { margin-top: 18px; font-size: 1.25rem; letter-spacing: -.015em; color: var(--primary); }
+        .etapes-pro p { margin-top: 8px; color: var(--text-light); }
+
+        /* GARANTIES */
+        .gar { padding-block: var(--section); background: var(--bg-alt); }
+        .gar-grille { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(40px, 6vw, 96px); align-items: stretch; }
+        .gar-photo { width: 100%; height: 100%; min-height: 320px; max-height: 560px; object-fit: cover; border-radius: var(--radius); }
+        .gar-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 32px clamp(24px, 3vw, 48px); margin-top: clamp(28px, 3vw, 44px); }
+        .gar-liste dt { font-size: 1.1875rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; color: var(--primary); }
+        .gar-liste dd { margin-top: 8px; color: var(--text-light); }
+        .gar .stats-section { padding-block: clamp(48px, 6vw, 88px) clamp(40px, 5vw, 64px); }
+        .agr { display: grid; grid-template-columns: auto 1fr; gap: 20px 40px; align-items: center; }
+        .agr p { max-width: 16ch; font-weight: 650; line-height: 1.3; color: var(--primary); }
+        .agr ul { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+        .agr li { display: grid; place-items: center; height: 72px; padding: 10px; border-radius: 8px; background: #fff; }
+        .agr img { width: 100%; height: 52px; object-fit: contain; }
+
+        /* APPEL FINAL */
+        .gallery-section + .faq-section, .gar + .faq-section { padding-top: var(--section); }
+        .fin { padding-block: clamp(56px, 7vw, 104px); background: var(--accent); color: var(--on-accent); }
+        .fin-grille { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px clamp(32px, 5vw, 80px); align-items: center; }
+        .fin h2 { max-width: 16ch; font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem); font-weight: 800; line-height: 1.02; letter-spacing: -.035em; }
+        .fin p { margin-top: 16px; max-width: 48ch; font-size: 1.125rem; }
+        .fin-tel { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 88px; padding: 16px clamp(24px, 3vw, 44px); border-radius: var(--radius); background: var(--primary-dark); color: #fff; font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem); font-weight: 750; letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; transition: background-color .18s, transform .18s; }
+        .fin-tel svg { width: 30px; height: 30px; flex: none; }
+        .fin-tel:active { transform: scale(.98); }
+
+        /* PIED DE PAGE */
+        .footer-grid { grid-template-columns: 4fr 3fr 3fr 4fr; }
+        .footer-villes { align-content: start; columns: 2; column-gap: 24px; }
+        .footer-villes h4 { column-span: all; }
+        .footer-section a { min-height: 44px; break-inside: avoid; line-height: 1.3; }
+
+        @media (hover: hover) {
+            .bref-grille a:hover { background: var(--bg-alt); }
+            .urg-liste li:hover svg, .ligne:hover > svg { transform: translateX(5px); }
+            .urg-liste li:hover h3, .ligne:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+            .local .secteur li a:hover { color: var(--accent-light); }
+            .fin-tel:hover { background: var(--primary); }
+        }
+        @media (min-width: 900px) { .hero-pro { min-height: min(640px, calc(100svh - 190px)); } .bref .container { max-width: 1280px; } }
+        @media (max-width: 1099px) {
+            .tarif-tete { position: static; }
+            .tarif, .urg-grille, .local-grille, .gar-grille { grid-template-columns: minmax(0, 1fr); }
+            .gar-photo { max-height: 380px; }
+            .local-grille { align-items: start; }
+            .carte { max-height: 560px; }
+            .agr { grid-template-columns: 1fr; }
+            .agr p { max-width: none; }
+            .fin-grille { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (min-width: 700px) and (max-width: 1099px) { .local .secteurs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; } .local .secteur { padding-bottom: 26px; } }
+        @media (max-width: 899px) {
+            .bref { background: #fff; border-bottom: 1px solid var(--border); }
+            .bref .container { padding-inline: 0; }
+            .bref-grille { grid-template-columns: 1fr 1fr; border-radius: 0; }
+            .bref-grille a { padding: 16px var(--gutter); border-bottom: 1px solid var(--border); margin-bottom: -1px; }
+            .bref-grille a:nth-child(odd) { border-left: 0; }
+            .bref-grille span { align-self: start; }
+            .etapes-pro { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 379px) { .local .nb { white-space: normal; } }
+        @media (max-width: 639px) {
+            .ligne { grid-template-columns: 76px minmax(0, 1fr) 22px; gap: 2px 16px; padding: 18px 0; }
+            .ligne > img { width: 76px; height: 76px; grid-row: 1 / span 2; align-self: start; }
+            .ligne > svg { grid-column: 3; grid-row: 1 / span 2; width: 22px; height: 22px; }
+            .ligne-prix { grid-column: 2; grid-row: 2; margin-top: 6px; text-align: left; }
+            .ligne-prix strong { display: inline; margin-left: 4px; font-size: 1.25rem; }
+            .etapes-pro { grid-template-columns: 1fr; gap: 0; }
+            .etapes-pro li { display: grid; grid-template-columns: 52px 1fr; padding-block: 20px; border-top: 1px solid var(--border); }
+            .etapes-pro li:first-child { border-top: 2px solid var(--primary); }
+            .etapes-pro li::before { grid-row: span 2; }
+            .etapes-pro h3 { margin-top: 4px; }
+            .gar-liste { grid-template-columns: 1fr; gap: 24px; }
+            .agr ul { grid-template-columns: repeat(4, 1fr); }
+            .agr li { height: 60px; padding: 8px; }
+            .agr img { height: 44px; }
+            .carte text { font-size: 29px; stroke-width: 6px; }
+            .carte .g { display: none; }
+            .carte .p { display: block; }
+            .carte .discret text { opacity: 1; }
+            .carte .discret-m text { opacity: 0; }
+            .carte circle:not(.halo) { r: 9px; }
+            .carte .discret-m circle:not(.halo) { r: 7px; fill: #a9c0d6; }
+            .fin-tel { width: 100%; min-height: 76px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .urg .urgence-actions > a { width: 100%; }
+        }
+        @media (min-width: 380px) and (max-width: 639px) { .hero-pro .hero-badges { gap: 10px 14px; } .hero-pro .badge { gap: 6px; font-size: .875rem; white-space: nowrap; } }
     </style>
     <script type="speculationrules">
     {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\?*"}}]},"eagerness":"moderate"}]}
@@ -643,11 +810,11 @@ elem.appendChild(script);
                 </a>
 
                 <nav class="main-nav">
-                    <a href="#services">Services</a>
+                    <a href="#services">Services et prix</a>
                     <a href="#processus">Intervention</a>
                     <a href="urgence-plombier/">Urgence</a>
-                    <a href="#zones">Zones</a>
-                    <a href="#realisations">Réalisations</a>
+                    <a href="#zones">Villes</a>
+                    <a href="#garanties">Garanties</a>
                     <a href="#faq">FAQ</a>
                 </nav>
 
@@ -682,11 +849,11 @@ elem.appendChild(script);
                 <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
         </button>
-        <a href="#services">Services</a>
+        <a href="#services">Services et prix</a>
         <a href="#assainissement">Assainissement</a><a href="#processus">Intervention</a>
         <a href="urgence-plombier/">Urgence</a>
-        <a href="#zones">Zones</a>
-        <a href="#realisations">Réalisations</a>
+        <a href="#zones">Villes</a>
+        <a href="#garanties">Garanties</a>
         <a href="#faq">FAQ</a>
         <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="cta-button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -697,7 +864,7 @@ elem.appendChild(script);
     </div>
 
     <!-- HERO -->
-    <section class="hero" id="top">
+    <section class="hero hero-pro" id="top">
         <img src="Plombier Agree.jpg" alt="Plombier professionnel en intervention" class="hero-bg-image" fetchpriority="high" onerror="this.style.display='none';">
         <div class="hero-content">
             <h1>Plombier d'urgence en <span class="nb">Haute-Savoie</span> 24h/24</h1>
@@ -748,113 +915,189 @@ elem.appendChild(script);
         </div>
     </section>
 
-    <!-- ASSURANCES BANDEAU DÉFILANT -->
-    <section class="assurances-section">
+    <!-- PRIX EN BREF -->
+    <div class="bref">
         <div class="container">
-            <h2>
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
-                </svg>
-                Agréé par les principales assurances
-            </h2>
-            <div class="marquee-container">
-                <div class="marquee">
-                    <div class="insurance-logo">
-                        <img loading="lazy" src="Axa.jpeg" alt="AXA">
-                    </div>
-                    <div class="insurance-logo">
-                        <img loading="lazy" src="allianze.png" alt="Allianz">
-                    </div>
-                    <div class="insurance-logo">
-                        <img loading="lazy" src="Groupama.png" alt="Groupama">
-                    </div>
-                    <div class="insurance-logo">
-                        <img loading="lazy" src="Generali.png" alt="Generali">
-                    </div>
-                    <div class="insurance-logo">
-                        <img loading="lazy" src="Matmut.png" alt="Matmut">
-                    </div>
-                    <div class="insurance-logo">
-                        <img loading="lazy" src="Maaf.png" alt="MAAF">
-                    </div>
-                    <div class="insurance-logo">
-                        <img loading="lazy" src="Maif.png" alt="MAIF">
-                    </div>
-                    <div class="insurance-logo">
-                        <img loading="lazy" src="macif.png" alt="Macif">
-                    </div>
-                    <!-- Répétition -->
-                    <div class="insurance-logo">
-                        <img loading="lazy" src="Axa.jpeg" alt="AXA">
-                    </div>
-                    <div class="insurance-logo">
-                        <img loading="lazy" src="allianze.png" alt="Allianz">
-                    </div>
-                    <div class="insurance-logo">
-                        <img loading="lazy" src="Groupama.png" alt="Groupama">
-                    </div>
-                    <div class="insurance-logo">
-                        <img loading="lazy" src="Generali.png" alt="Generali">
-                    </div>
+            <nav class="bref-grille" aria-label="Prix de départ">
+                <a href="debouchage-canalisation/"><span>Débouchage de canalisation</span><small>À partir de</small><b>80 €</b></a>
+                <a href="recherche-de-fuite/"><span>Recherche de fuite</span><small>À partir de</small><b>150 €</b></a>
+                <a href="depannage-chauffe-eau/"><span>Dépannage de chauffe-eau</span><small>À partir de</small><b>100 €</b></a>
+                <a href="degat-des-eaux/"><span>Dégât des eaux</span><small>À partir de</small><b>100 €</b></a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- URGENCE -->
+    <section class="urg" id="urgence">
+        <div class="container urg-grille">
+            <div class="urg-tete">
+                <h2 class="section-title"><span class="bl">Une urgence ?</span> Les bons gestes d'abord</h2>
+                <p class="section-subtitle">Choisissez votre situation, ou appelez directement. La ligne est ouverte jour et nuit.</p>
+                <div class="urgence-actions"><a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg> 07 56 96 27 46</a><a href="urgence-plombier/" class="btn-outline-dark">Tous les gestes</a></div>
+            </div>
+            <ul class="urg-liste">
+                <li><h3><a href="urgence-plombier/#un-tuyau-fuit-ou-a-eclate">Un tuyau fuit ou a éclaté</a></h3><p>Fermez le robinet général, puis ouvrez un robinet bas pour vider.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+                <li><h3><a href="urgence-plombier/#wc-bouches-ou-qui-debordent">WC bouchés ou qui débordent</a></h3><p>Ne tirez plus la chasse et fermez le petit robinet derrière la cuvette.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+                <li><h3><a href="urgence-plombier/#le-chauffe-eau-fuit">Le chauffe-eau fuit</a></h3><p>Coupez son disjoncteur, puis fermez son arrivée d'eau.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+                <li><h3><a href="urgence-plombier/#l-eau-coule-chez-le-voisin">L'eau coule chez le voisin</a></h3><p>Coupez votre eau par précaution et prévenez-le.</p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+            </ul>
+            <div class="danger"><strong>Danger immédiat ?</strong>L'eau atteint le tableau électrique ou le plafond se bombe ? Sortez de la pièce et composez le 18. Une odeur de gaz ? Aérez, ne touchez à aucun interrupteur, sortez et appelez depuis l'extérieur.</div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-section" id="services">
+        <div class="container tarif">
+            <div class="tarif-tete">
+                <h2 class="section-title">Nos prix de départ, service par service</h2>
+                <p class="section-subtitle">Le prix figure ici avant même l'appel. Il vous est confirmé au téléphone, puis sur le devis.</p>
+                <p class="prix-note">Prix de départ, en journée et en semaine. L'horaire, la distance, l'accès et les pièces peuvent le faire monter. Le prix exact vous est annoncé avant le début du travail.</p>
+            </div>
+            <ul class="lignes">
+                    <li class="ligne">
+                        <img loading="lazy" src="canalisation Boucheé.jpg" alt="Débouchage canalisation" width="96" height="96">
+                        <div><h3><a href="debouchage-canalisation/">Débouchage de canalisation</a></h3>
+                        <p>Débouchage d'un évier ou d'un lavabo</p></div>
+                        <p class="ligne-prix">À partir de <strong>80 € TTC</strong></p>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </li>
+                    <li class="ligne">
+                        <img loading="lazy" src="recherche de fuite.jpg" alt="Recherche de fuite" width="96" height="96">
+                        <div><h3><a href="recherche-de-fuite/">Recherche de fuite</a></h3>
+                        <p>Recherche d'une fuite, hors réparation</p></div>
+                        <p class="ligne-prix">À partir de <strong>150 € TTC</strong></p>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </li>
+                    <li class="ligne">
+                        <img loading="lazy" src="chauffe eau en panne.jpg" alt="Dépannage chauffe-eau" width="96" height="96">
+                        <div><h3><a href="depannage-chauffe-eau/">Dépannage de chauffe-eau</a></h3>
+                        <p>Remplacement d'une résistance simple</p></div>
+                        <p class="ligne-prix">À partir de <strong>100 € TTC</strong></p>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </li>
+                    <li class="ligne">
+                        <img loading="lazy" src="Degats des eaux.jpg" alt="Dégât des eaux" width="96" height="96">
+                        <div><h3><a href="degat-des-eaux/">Dégât des eaux</a></h3>
+                        <p>Réparation d'une fuite visible</p></div>
+                        <p class="ligne-prix">À partir de <strong>100 € TTC</strong></p>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </li>
+                    <li class="ligne">
+                        <img loading="lazy" src="Plombier Agree.jpg" alt="Plomberie commerciale" width="96" height="96">
+                        <div><h3><a href="plomberie-pour-commerces/">Plomberie pour commerces</a></h3>
+                        <p>Dépannage simple dans un local, hors pièces</p></div>
+                        <p class="ligne-prix">À partir de <strong>100 € TTC</strong></p>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </li>
+                    <li class="ligne">
+                        <img loading="lazy" src="wc boucheé.jpg" alt="Installation sanitaire" width="96" height="96">
+                        <div><h3><a href="installation-sanitaire/">Installation sanitaire</a></h3>
+                        <p>Remplacement d'un robinet, hors fourniture</p></div>
+                        <p class="ligne-prix">À partir de <strong>80 € TTC</strong></p>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </li>
+            </ul>
+        </div>
+        <div class="container tarif tarif-suite" id="assainissement">
+            <div class="tarif-tete">
+                <h2 class="section-title">Assainissement</h2>
+                <p class="section-subtitle">Fosse septique, égout, regard ou conduite enterrée : la même ligne répond, jour et nuit.</p>
+                <a href="assainissement/" class="btn-outline-dark">Tout sur l'assainissement</a>
+            </div>
+            <ul class="lignes">
+                    <li class="ligne">
+                        <img loading="lazy" src="vidange-fosse.jpg" alt="Vidange d&#39;une fosse septique" width="96" height="96">
+                        <div><h3><a href="vidange-fosse-septique/">Vidange de fosse septique</a></h3>
+                        <p>Vidange d'une petite fosse accessible</p></div>
+                        <p class="ligne-prix">À partir de <strong>150 € TTC</strong></p>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </li>
+                    <li class="ligne">
+                        <img loading="lazy" src="inspection-camera.jpg" alt="Inspection d&#39;une conduite à la caméra" width="96" height="96">
+                        <div><h3><a href="curage-inspection-camera/">Curage et inspection caméra</a></h3>
+                        <p>Curage ou passage de caméra sur une conduite accessible</p></div>
+                        <p class="ligne-prix">À partir de <strong>150 € TTC</strong></p>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </li>
+                    <li class="ligne">
+                        <img loading="lazy" src="refoulement-egout.jpg" alt="Grille d&#39;égout bouchée par des feuilles" width="96" height="96">
+                        <div><h3><a href="refoulement-egout/">Refoulement d'égout</a></h3>
+                        <p>Déblocage d'un refoulement simple</p></div>
+                        <p class="ligne-prix">À partir de <strong>150 € TTC</strong></p>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </li>
+                    <li class="ligne">
+                        <img loading="lazy" src="raccordement-egout.jpg" alt="Pose de conduites en tranchée" width="96" height="96">
+                        <div><h3><a href="raccordement-tout-a-l-egout/">Raccordement au tout-à-l'égout</a></h3>
+                        <p>Raccordement court, sans obstacle</p></div>
+                        <p class="ligne-prix">À partir de <strong>2 000 € TTC</strong></p>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </li>
+            </ul>
+        </div>
+        <div class="container marques"><p>Sanitaires et chauffe-eau de toutes marques</p><ul><li>GROHE</li><li>GEBERIT</li><li>SAUNIER DUVAL</li><li>ATLANTIC</li><li>DE DIETRICH</li><li>CHAFFOTEAUX</li><li>ARISTON</li><li>JACOB DELAFON</li></ul></div>
+    </section>
+
+    <!-- ZONES D'INTERVENTION -->
+    <section class="local" id="zones">
+        <div class="container">
+            <div class="local-grille">
+                <div>
+                    <h2 class="section-title">Votre plombier <span class="nb">en Haute-Savoie,</span> <span class="nb">secteur par secteur</span></h2>
+                    <p class="section-subtitle">Choisissez votre ville pour voir nos services près de chez vous. L'heure d'arrivée vous est donnée au téléphone.</p>
+                    <svg class="carte" viewBox="-44 -20 708 566" role="img" aria-label="Carte de nos villes : Haute-Savoie"><path class="terre" d="M493,449 491,448 482,455 475,455 470,457 470,460 463,467 462,472 449,488 445,485 438,484 442,478 442,472 436,465 438,454 432,448 430,444 424,437 423,434 413,433 407,437 395,437 394,439 387,433 387,429 384,422 379,422 378,423 375,420 371,415 372,412 369,407 369,401 363,391 370,390 372,392 376,390 379,390 378,385 381,380 380,377 375,374 375,369 362,367 359,363 354,362 352,358 344,371 332,375 328,387 326,390 322,391 324,396 319,403 322,408 313,420 310,431 307,432 302,439 300,439 296,442 291,449 280,456 281,458 285,458 284,466 272,478 275,481 263,509 252,508 250,511 243,512 240,515 230,512 229,515 219,514 218,516 214,516 216,512 215,505 216,502 208,497 207,503 202,504 199,509 196,506 196,501 199,481 192,480 190,477 190,471 185,470 185,465 173,461 171,461 171,464 165,469 163,468 162,465 160,465 160,463 154,461 153,466 154,471 153,481 151,480 151,474 146,473 144,476 141,475 136,473 131,468 129,471 127,470 125,476 112,471 109,468 101,470 100,468 102,465 102,461 99,457 91,455 92,450 95,447 95,437 84,437 86,425 81,427 77,427 75,426 75,425 72,424 70,429 66,431 62,431 61,427 58,426 58,416 47,415 47,412 44,409 43,410 43,404 45,402 43,396 46,392 40,370 37,342 29,340 26,342 22,337 19,337 22,335 24,329 23,323 24,314 12,302 13,288 10,285 13,278 11,264 14,255 12,253 11,250 13,240 15,238 18,230 19,227 17,223 23,220 26,223 28,227 34,234 48,235 52,233 53,228 49,219 52,213 53,211 57,211 65,203 68,204 68,205 78,205 83,202 83,205 85,204 87,204 93,202 95,199 95,196 101,194 106,196 113,195 122,199 125,196 126,197 128,196 128,192 129,189 140,191 149,189 152,194 168,197 170,196 173,193 174,194 178,189 190,184 196,179 195,169 200,167 204,161 208,159 209,157 217,151 224,151 233,146 238,144 247,138 254,125 254,120 252,119 254,116 247,116 247,110 241,116 242,117 233,122 230,119 231,117 225,111 219,101 222,96 226,94 227,92 224,89 225,84 222,83 227,77 229,72 229,68 235,59 238,54 238,51 251,39 262,35 264,37 271,37 274,38 274,42 278,51 282,54 292,57 304,44 313,44 334,33 338,27 339,20 342,17 352,12 356,13 367,19 389,14 397,14 412,11 427,12 433,11 455,10 471,14 486,21 494,20 492,26 494,27 494,30 487,39 482,39 478,43 478,50 481,54 484,62 490,62 491,71 495,71 503,77 506,82 505,84 506,85 508,86 514,92 518,91 520,92 523,100 520,104 520,109 518,114 518,117 511,121 509,126 506,131 502,133 502,139 497,145 493,152 498,168 495,170 494,174 487,181 487,187 490,198 492,200 495,199 498,204 510,202 516,206 528,207 531,209 536,207 540,208 537,216 538,219 531,228 536,235 534,240 536,243 530,246 527,256 528,261 536,265 537,261 544,259 552,249 556,248 558,250 557,256 561,259 564,258 570,273 572,273 574,276 579,281 581,291 589,295 591,293 593,296 594,303 598,306 599,309 593,313 593,316 597,322 606,326 607,333 606,338 610,349 602,350 597,354 595,360 592,361 590,366 591,373 589,378 588,383 584,387 577,386 569,391 565,391 564,394 560,398 560,401 556,403 553,401 550,401 546,405 544,403 537,404 531,399 530,400 527,402 528,404 525,406 527,409 525,412 526,413 524,417 521,411 513,406 501,409 500,412 494,423 498,429 497,432 498,437 494,439 492,447 493,449Z"/><g data-v="annecy" class=""><circle class="halo" cx="165" cy="363" r="15"/><circle cx="165" cy="363" r="6"/><text x="178" y="369" text-anchor="start" class="g">Annecy</text><text x="187" y="373" text-anchor="start" class="p">Annecy</text></g><g data-v="cran-gevrier" class="discret discret-m"><circle class="halo" cx="156" cy="361" r="15"/><circle cx="156" cy="361" r="4"/><text x="177" y="367" text-anchor="start" class="g">Cran-Gevrier</text><text x="177" y="371" text-anchor="start" class="p">Cran-Gevrier</text></g><g data-v="faverges-seythenex" class=""><circle class="halo" cx="244" cy="480" r="15"/><circle cx="244" cy="480" r="6"/><text x="257" y="486" text-anchor="start" class="g">Faverges-Seythenex</text><text x="266" y="490" text-anchor="start" class="p">Faverges-Seythenex</text></g><g data-v="rumilly" class=""><circle class="halo" cx="76" cy="395" r="15"/><circle cx="76" cy="395" r="6"/><text x="89" y="401" text-anchor="start" class="g">Rumilly</text><text x="76" y="371" text-anchor="middle" class="p">Rumilly</text></g><g data-v="annemasse" class=""><circle class="halo" cx="224" cy="163" r="15"/><circle cx="224" cy="163" r="6"/><text x="237" y="169" text-anchor="start" class="g">Annemasse</text><text x="246" y="173" text-anchor="start" class="p">Annemasse</text></g><g data-v="gaillard" class="discret discret-m"><circle class="halo" cx="203" cy="166" r="15"/><circle cx="203" cy="166" r="4"/><text x="224" y="172" text-anchor="start" class="g">Gaillard</text><text x="224" y="176" text-anchor="start" class="p">Gaillard</text></g><g data-v="thonon-les-bains" class=""><circle class="halo" cx="335" cy="33" r="15"/><circle cx="335" cy="33" r="6"/><text x="348" y="39" text-anchor="start" class="g">Thonon-les-Bains</text><text x="357" y="43" text-anchor="start" class="p">Thonon-les-Bains</text></g><g data-v="bonneville" class=""><circle class="halo" cx="300" cy="240" r="15"/><circle cx="300" cy="240" r="6"/><text x="287" y="246" text-anchor="end" class="g">Bonneville</text><text x="278" y="250" text-anchor="end" class="p">Bonneville</text></g><g data-v="cluses" class=""><circle class="halo" cx="384" cy="251" r="15"/><circle cx="384" cy="251" r="6"/><text x="397" y="257" text-anchor="start" class="g">Cluses</text><text x="406" y="261" text-anchor="start" class="p">Cluses</text></g><g data-v="sallanches" class=""><circle class="halo" cx="397" cy="342" r="15"/><circle cx="397" cy="342" r="6"/><text x="410" y="348" text-anchor="start" class="g">Sallanches</text><text x="419" y="352" text-anchor="start" class="p">Sallanches</text></g></svg>
+                </div>
+                <div class="secteurs">
+                    <article class="secteur">
+                        <h3>Annecy, le lac et l'Albanais</h3>
+                        <p>Près des canaux et du lac, les caves sont humides et les immeubles anciens. Sur les hauteurs, c'est la pression de l'eau qui fatigue les joints. Dites-nous où vous êtes, le matériel suit.</p>
+                        <ul><li><a href="plombier-annecy/" data-v="annecy">Annecy</a></li><li><a href="plombier-cran-gevrier/" data-v="cran-gevrier">Cran-Gevrier</a></li><li><a href="plombier-faverges-seythenex/" data-v="faverges-seythenex">Faverges-Seythenex</a></li><li><a href="plombier-rumilly/" data-v="rumilly">Rumilly</a></li></ul>
+                    </article>
+                    <article class="secteur">
+                        <h3>Le Léman et la frontière</h3>
+                        <p>Dans les immeubles d'Annemasse et de Gaillard, une fuite touche vite le voisin du dessous. À Thonon, le calcaire use les chauffe-eau. Coupez l'eau, puis appelez.</p>
+                        <ul><li><a href="plombier-annemasse/" data-v="annemasse">Annemasse</a></li><li><a href="plombier-gaillard/" data-v="gaillard">Gaillard</a></li><li><a href="plombier-thonon-les-bains/" data-v="thonon-les-bains">Thonon-les-Bains</a></li></ul>
+                    </article>
+                    <article class="secteur">
+                        <h3>La vallée de l'Arve</h3>
+                        <p>Le gel reste la première menace pour les tuyaux des garages et des combles. Si vous arrivez dans un logement resté froid, ouvrez l'eau doucement et faites le tour des pièces.</p>
+                        <ul><li><a href="plombier-bonneville/" data-v="bonneville">Bonneville</a></li><li><a href="plombier-cluses/" data-v="cluses">Cluses</a></li><li><a href="plombier-sallanches/" data-v="sallanches">Sallanches</a></li></ul>
+                    </article>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- URGENCE STRIP -->
-    <div class="urgence-strip">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="12" cy="12" r="10" fill="#16a34a"/>
-            <path d="M10 14l2 2 4-4" stroke="white" stroke-width="2" fill="none"/>
-        </svg>
-        Artisan disponible à proximité - Intervention garantie en 30 minutes maximum, où que vous soyez
-    </div>
-
-    <!-- URGENCE -->
-    <section class="urgence-accueil" id="urgence">
+    <!-- PROCESSUS -->
+    <section class="process-section" id="processus">
         <div class="container">
-            <h2 class="section-title">Une urgence ? Les bons gestes d'abord</h2>
-            <p class="section-subtitle">Choisissez votre situation, ou appelez directement. La ligne est ouverte jour et nuit.</p>
-            <div class="urgence-gestes">
-                <a href="urgence-plombier/#un-tuyau-fuit-ou-a-eclate" class="urgence-geste">
-                    <h3>Un tuyau fuit ou a éclaté</h3>
-                    <p>Fermez le robinet général, puis ouvrez un robinet bas pour vider.</p>
-                    <span>Que faire en attendant</span>
-                </a>
-                <a href="urgence-plombier/#wc-bouches-ou-qui-debordent" class="urgence-geste">
-                    <h3>WC bouchés ou qui débordent</h3>
-                    <p>Ne tirez plus la chasse et fermez le petit robinet derrière la cuvette.</p>
-                    <span>Que faire en attendant</span>
-                </a>
-                <a href="urgence-plombier/#le-chauffe-eau-fuit" class="urgence-geste">
-                    <h3>Le chauffe-eau fuit</h3>
-                    <p>Coupez son disjoncteur, puis fermez son arrivée d'eau.</p>
-                    <span>Que faire en attendant</span>
-                </a>
-                <a href="urgence-plombier/#l-eau-coule-chez-le-voisin" class="urgence-geste">
-                    <h3>L'eau coule chez le voisin</h3>
-                    <p>Coupez votre eau par précaution et prévenez-le.</p>
-                    <span>Que faire en attendant</span>
-                </a>
-            </div>
-            <div class="urgence-actions">
-                <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-primary">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                    </svg>
-                    07 56 96 27 46
-                </a>
-                <a href="urgence-plombier/" class="btn-outline-dark">Voir la page urgence</a>
-            </div>
-            <div class="danger"><strong>Danger immédiat ?</strong>L'eau atteint le tableau électrique ou le plafond se bombe ? Sortez de la pièce et composez le 18. Une odeur de gaz ? Aérez, ne touchez à aucun interrupteur, sortez et appelez depuis l'extérieur.</div>
+            <h2 class="section-title">De l'appel à la facture</h2>
+            <ol class="etapes-pro">
+                <li><h3>Vous appelez</h3><p>Un conseiller décroche en moins de 30 secondes et vous dit quoi faire tout de suite.</p></li>
+                <li><h3>Vous connaissez le prix</h3><p>Il est annoncé avant le déplacement. Vous êtes libre de refuser, sans rien payer.</p></li>
+                <li><h3>L'artisan arrive</h3><p>30 minutes maximum en zone urbaine et périurbaine, avec le matériel nécessaire.</p></li>
+                <li><h3>Vous recevez la facture</h3><p>Elle est détaillée, et vous pouvez la transmettre à votre assurance.</p></li>
+            </ol>
         </div>
     </section>
 
-
-    <!-- STATS -->
-    <section class="stats-section">
-        <div class="container">
-            <div class="stats-grid">
+    <!-- GARANTIES -->
+    <section class="gar" id="garanties">
+        <div class="container gar-grille">
+            <img class="gar-photo" loading="lazy" src="inter 30 minutes.jpg" alt="Plombier professionnel en intervention">
+            <div>
+                <h2 class="section-title">Ce que vous pouvez exiger de nous</h2>
+                <dl class="gar-liste">
+                    <div><dt>Un artisan identifié et assuré</dt><dd>Il se présente à votre porte. Son travail est couvert par une assurance responsabilité civile professionnelle.</dd></div>
+                    <div><dt>Aucun supplément surprise</dt><dd>Le prix annoncé est celui de la facture. Si le travail change, un nouveau prix vous est proposé avant de continuer.</dd></div>
+                    <div><dt>Le paiement que vous préférez</dt><dd>Carte bancaire, espèces ou chèque, une fois le travail terminé.</dd></div>
+                    <div><dt>On revient si ça ne va pas</dt><dd>Le problème persiste après notre passage ? Nous revenons sans supplément.</dd></div>
+                </dl>
+            </div>
+        </div>
+        <div class="container stats-section"><div class="stats-grid">
                 <div class="stat-item">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                     <span class="stat-number" data-count="15">15</span>
@@ -875,593 +1118,8 @@ elem.appendChild(script);
                     <span class="stat-number" data-count="30">30</span>
                     <div class="stat-label">Intervention maximum</div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- POURQUOI NOUS CHOISIR -->
-    <section class="why-section">
-        <div class="container">
-            <div class="why-grid">
-                <div class="why-image-wrap">
-                    <img loading="lazy" src="inter 30 minutes.jpg" alt="Plombier professionnel en intervention" onerror="this.parentElement.classList.add('why-image-fallback');">
-                    <div class="why-badge">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                        <div>
-                            <strong>Plombier Agréé</strong>
-                            <span>Assurance &amp; Qualité</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="why-content">
-                    <div class="section-eyebrow" style="text-align:left; margin-bottom:8px;">Pourquoi nous choisir ?</div>
-                    <h2 class="why-title">Plombier d'urgence chez vous en 30 min. Soulagés pour de bon.</h2>
-
-                    <div class="why-feature">
-                        <span class="why-feature-number">1</span>
-                        <div>
-                            <h4>Plombier 24h/24, intervention en 30 min chrono</h4>
-                            <p>Nos plombiers dépanneurs interviennent en 30 minutes maximum, où que vous soyez. Jour, nuit, week-end, jours fériés : dépannage plomberie 24h/24.</p>
-                        </div>
-                    </div>
-                    <div class="why-feature">
-                        <span class="why-feature-number">2</span>
-                        <div>
-                            <h4>Devis clair avant toute intervention</h4>
-                            <p>Vous connaissez le prix avant que le travail ne commence. Le détail de la prestation figure noir sur blanc sur votre facture.</p>
-                        </div>
-                    </div>
-                    <div class="why-feature">
-                        <span class="why-feature-number">3</span>
-                        <div>
-                            <h4>Techniciens qualifiés, toutes installations</h4>
-                            <p>Nos plombiers sont formés à la détection non destructive et interviennent sans casse dans la grande majorité des cas, quelle que soit votre installation.</p>
-                        </div>
-                    </div>
-
-                    <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="cta-button why-cta">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                        </svg>
-                        SOS Plombier, appeler 24h/24
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONFIANCE -->
-    <section class="trust-section">
-        <div class="container">
-            <div class="section-eyebrow">Nos garanties</div>
-            <h2 class="section-title">Une intervention en toute confiance</h2>
-            <p class="section-subtitle">Nous savons qu'une urgence de plomberie est un moment stressant. Voici pourquoi des milliers de clients nous font confiance en toute sérénité.</p>
-            <div class="trust-grid">
-                <div class="trust-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-                    <h4>Artisan certifié et assuré</h4>
-                    <p>Chaque intervenant est identifiable, formé et couvert par une assurance responsabilité civile professionnelle. Vous ne laissez jamais entrer un inconnu.</p>
-                </div>
-                <div class="trust-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                    <h4>Prix annoncé avant intervention</h4>
-                    <p>Le tarif vous est communiqué clairement au téléphone avant tout déplacement. Aucune surprise, aucun frais caché sur la facture finale.</p>
-                </div>
-                <div class="trust-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-                    <h4>Paiement sécurisé</h4>
-                    <p>Réglez comme vous le souhaitez : carte bancaire, espèces ou chèque. Une facture détaillée vous est systématiquement remise.</p>
-                </div>
-                <div class="trust-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    <h4>Un interlocuteur unique, toujours joignable</h4>
-                    <p>Un seul numéro à retenir, décroché en moins de 30 secondes, 24h/24 et 7j/7, week-ends et jours fériés compris.</p>
-                </div>
-                <div class="trust-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                    <h4>30 minutes maximum, garanti</h4>
-                    <p>Notre réseau d'artisans est réparti pour vous garantir une arrivée en 30 minutes maximum après votre appel, en zone urbaine et périurbaine.</p>
-                </div>
-                <div class="trust-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                    <h4>Satisfaction garantie</h4>
-                    <p>Si l'intervention ne vous convient pas, nous revenons sans frais supplémentaire jusqu'à résolution complète de votre problème.</p>
-                </div>
-            </div>
-
-            <div class="contact-methods">
-                <div class="contact-methods-text">
-                    <h3>Besoin de nous joindre ? C'est immédiat.</h3>
-                    <p>Pas de standard, pas d'attente : un vrai conseiller vous répond directement par téléphone.</p>
-                </div>
-                <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="contact-method-single">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    <div>
-                        <strong>07 56 96 27 46</strong>
-                        <span>Réponse immédiate, 24h/24</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="services-section" id="services">
-        <div class="container">
-            <div class="section-eyebrow">Devis gratuit</div>
-            <h2 class="section-title">Ce qu'on règle tout de suite</h2>
-            <p class="section-subtitle">SOS dépannage plomberie 24h/24 : fuite d'eau, canalisation bouchée, chauffe-eau en panne, toutes situations prises en charge.</p>
-
-            <div class="services-grid">
-                <!-- Service 1 -->
-                <div class="service-card">
-                    <div class="service-image">
-                        <img loading="lazy" src="canalisation Boucheé.jpg" alt="Débouchage canalisation" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="display:none;">
-                            <path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
-                        </svg>
-                        <div class="service-badge">SOS URGENT</div>
-                    </div>
-                    <div class="service-content">
-                        <h3><a href="debouchage-canalisation/">Débouchage Canalisation</a></h3>
-                        <p>Débouchage rapide de canalisations, éviers, WC et douches bouchés, sans produits agressifs.</p>
-                        <p class="service-prix">À partir de <strong>80 € TTC</strong><span>Débouchage d'un évier ou d'un lavabo</span></p>
-                        <ul class="service-features">
-                            <li>
-                                Intervention immédiate
-                            </li>
-                            <li>
-                                Diagnostic gratuit
-                            </li>
-                            <li>
-                                Tarif transparent
-                            </li>
-                        </ul>
-                        <div class="service-actions">
-                            <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-service">
-                                Appeler maintenant
-                            </a>
-                            <a href="debouchage-canalisation/" class="lien-detail" aria-label="En savoir plus : Débouchage de canalisation">En savoir plus</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Service 2 -->
-                <div class="service-card">
-                    <div class="service-image">
-                        <img loading="lazy" src="recherche de fuite.jpg" alt="Recherche de fuite" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <svg viewBox="0 0 24 24" fill="white" style="display:none;">
-                            <path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
-                        </svg>
-                        <div class="service-badge service-badge-alt">AGRÉÉ ASSURANCES</div>
-                    </div>
-                    <div class="service-content">
-                        <h3><a href="recherche-de-fuite/">Recherche de Fuite</a></h3>
-                        <p>Détection de fuite d'eau non destructive par caméra thermique ou gaz traceur, rapport détaillé pour votre assurance.</p>
-                        <p class="service-prix">À partir de <strong>150 € TTC</strong><span>Recherche d'une fuite, hors réparation</span></p>
-                        <ul class="service-features">
-                            <li>
-                                Détection non destructive
-                            </li>
-                            <li>
-                                Rapport pour assurance
-                            </li>
-                            <li>
-                                Intervention rapide
-                            </li>
-                        </ul>
-                        <div class="service-actions">
-                            <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-service">
-                                Appeler maintenant
-                            </a>
-                            <a href="recherche-de-fuite/" class="lien-detail" aria-label="En savoir plus : Recherche de fuite">En savoir plus</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Service 3 -->
-                <div class="service-card">
-                    <div class="service-image">
-                        <img loading="lazy" src="chauffe eau en panne.jpg" alt="Dépannage chauffe-eau" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <svg viewBox="0 0 24 24" fill="white" style="display:none;">
-                            <path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
-                        </svg>
-                        <div class="service-badge">DEVIS GRATUIT</div>
-                    </div>
-                    <div class="service-content">
-                        <h3><a href="depannage-chauffe-eau/">Dépannage Chauffe-eau</a></h3>
-                        <p>Réparation ou remplacement de chauffe-eau et ballon d'eau chaude en panne, toutes marques.</p>
-                        <p class="service-prix">À partir de <strong>100 € TTC</strong><span>Remplacement d'une résistance simple</span></p>
-                        <ul class="service-features">
-                            <li>
-                                Toutes marques
-                            </li>
-                            <li>
-                                Pièces qualité
-                            </li>
-                            <li>
-                                Garantie 2 ans
-                            </li>
-                        </ul>
-                        <div class="service-actions">
-                            <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-service">
-                                Appeler maintenant
-                            </a>
-                            <a href="depannage-chauffe-eau/" class="lien-detail" aria-label="En savoir plus : Dépannage de chauffe-eau">En savoir plus</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Service 4 -->
-                <div class="service-card">
-                    <div class="service-image">
-                        <img loading="lazy" src="Degats des eaux.jpg" alt="Dégât des eaux" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <svg viewBox="0 0 24 24" fill="white" style="display:none;">
-                            <path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
-                        </svg>
-                        <div class="service-badge service-badge-alt">URGENCE 24H</div>
-                    </div>
-                    <div class="service-content">
-                        <h3><a href="degat-des-eaux/">Dégât des Eaux</a></h3>
-                        <p>Fuite importante ou inondation : intervention immédiate pour stopper le dégât des eaux et sécuriser votre logement.</p>
-                        <p class="service-prix">À partir de <strong>100 € TTC</strong><span>Réparation d'une fuite visible</span></p>
-                        <ul class="service-features">
-                            <li>
-                                Intervention immédiate
-                            </li>
-                            <li>
-                                Sécurisation du logement
-                            </li>
-                            <li>
-                                Dossier assurance facilité
-                            </li>
-                        </ul>
-                        <div class="service-actions">
-                            <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-service">
-                                Appeler maintenant
-                            </a>
-                            <a href="degat-des-eaux/" class="lien-detail" aria-label="En savoir plus : Dégât des eaux">En savoir plus</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Service 5 -->
-                <div class="service-card">
-                    <div class="service-image">
-                        <img loading="lazy" src="Plombier Agree.jpg" alt="Plomberie commerciale" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <svg viewBox="0 0 24 24" fill="white" style="display:none;">
-                            <path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
-                        </svg>
-                        <div class="service-badge service-badge-blue">COMMERCES</div>
-                    </div>
-                    <div class="service-content">
-                        <h3><a href="plomberie-pour-commerces/">Plomberie Commerciale</a></h3>
-                        <p>Solutions de plomberie pour commerces, restaurants et locaux professionnels, intervention prioritaire 7j/7.</p>
-                        <p class="service-prix">À partir de <strong>100 € TTC</strong><span>Dépannage simple dans un local, hors pièces</span></p>
-                        <ul class="service-features">
-                            <li>
-                                Solutions adaptées
-                            </li>
-                            <li>
-                                Intervention rapide
-                            </li>
-                            <li>
-                                Support prioritaire
-                            </li>
-                        </ul>
-                        <div class="service-actions">
-                            <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-service">
-                                Appeler maintenant
-                            </a>
-                            <a href="plomberie-pour-commerces/" class="lien-detail" aria-label="En savoir plus : Plomberie pour commerces">En savoir plus</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Service 6 -->
-                <div class="service-card">
-                    <div class="service-image">
-                        <img loading="lazy" src="wc boucheé.jpg" alt="Installation sanitaire" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <svg viewBox="0 0 24 24" fill="white" style="display:none;">
-                            <path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
-                        </svg>
-                        <div class="service-badge">DEVIS GRATUIT</div>
-                    </div>
-                    <div class="service-content">
-                        <h3><a href="installation-sanitaire/">Installation Sanitaire</a></h3>
-                        <p>Pose et remplacement de robinetterie, WC, douche et sanitaires, installation aux normes.</p>
-                        <p class="service-prix">À partir de <strong>80 € TTC</strong><span>Remplacement d'un robinet, hors fourniture</span></p>
-                        <ul class="service-features">
-                            <li>
-                                Produits certifiés
-                            </li>
-                            <li>
-                                Installation aux normes
-                            </li>
-                            <li>
-                                Devis sans engagement
-                            </li>
-                        </ul>
-                        <div class="service-actions">
-                            <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-service">
-                                Appeler maintenant
-                            </a>
-                            <a href="installation-sanitaire/" class="lien-detail" aria-label="En savoir plus : Installation sanitaire">En savoir plus</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <p class="prix-note">Prix de départ, en journée et en semaine. L'horaire, la distance, l'accès et les pièces peuvent le faire monter. Le prix exact vous est annoncé avant le début du travail.</p>
-        </div>
-    </section>
-
-    <!-- ASSAINISSEMENT -->
-    <section class="services-section" id="assainissement">
-        <div class="container">
-            <h2 class="section-title">Assainissement</h2>
-            <p class="section-subtitle">Fosse septique, égout, regard ou conduite enterrée : la même ligne répond, jour et nuit.</p>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-image">
-                        <img loading="lazy" src="vidange-fosse.jpg" alt="Vidange d&#39;une fosse septique">
-                        <div class="service-badge">SUR RENDEZ-VOUS</div>
-                    </div>
-                    <div class="service-content">
-                        <h3><a href="vidange-fosse-septique/">Vidange de fosse septique</a></h3>
-                        <p>Fosse vidée et remise en eau, avec le document à garder pour le SPANC.</p>
-                        <p class="service-prix">À partir de <strong>150 € TTC</strong><span>Vidange d'une petite fosse accessible</span></p>
-                        <ul class="service-features">
-                            <li>
-                                Bordereau remis
-                            </li>
-                            <li>
-                                Préfiltre nettoyé
-                            </li>
-                            <li>
-                                Prix annoncé avant
-                            </li>
-                        </ul>
-                        <div class="service-actions">
-                            <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-service">
-                                Appeler maintenant
-                            </a>
-                        </div>
-                        <a href="vidange-fosse-septique/" class="lien-detail" aria-label="En savoir plus : Vidange de fosse septique">En savoir plus</a>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <div class="service-image">
-                        <img loading="lazy" src="inspection-camera.jpg" alt="Inspection d&#39;une conduite à la caméra">
-                        <div class="service-badge">DEVIS GRATUIT</div>
-                    </div>
-                    <div class="service-content">
-                        <h3><a href="curage-inspection-camera/">Curage et inspection caméra</a></h3>
-                        <p>Conduite nettoyée à haute pression, puis filmée pour voir ce qui la bouche.</p>
-                        <p class="service-prix">À partir de <strong>150 € TTC</strong><span>Curage ou passage de caméra sur une conduite accessible</span></p>
-                        <ul class="service-features">
-                            <li>
-                                Pression adaptée au tuyau
-                            </li>
-                            <li>
-                                Défauts localisés
-                            </li>
-                            <li>
-                                Vidéo sur demande
-                            </li>
-                        </ul>
-                        <div class="service-actions">
-                            <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-service">
-                                Appeler maintenant
-                            </a>
-                        </div>
-                        <a href="curage-inspection-camera/" class="lien-detail" aria-label="En savoir plus : Curage et inspection caméra">En savoir plus</a>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <div class="service-image">
-                        <img loading="lazy" src="refoulement-egout.jpg" alt="Grille d&#39;égout bouchée par des feuilles">
-                        <div class="service-badge">SOS URGENT</div>
-                    </div>
-                    <div class="service-content">
-                        <h3><a href="refoulement-egout/">Refoulement d'égout</a></h3>
-                        <p>Des eaux sales remontent chez vous : pompage et recherche du blocage.</p>
-                        <p class="service-prix">À partir de <strong>150 € TTC</strong><span>Déblocage d'un refoulement simple</span></p>
-                        <ul class="service-features">
-                            <li>
-                                Appel jour et nuit
-                            </li>
-                            <li>
-                                Chez vous ou dans la rue
-                            </li>
-                            <li>
-                                Pose de clapet
-                            </li>
-                        </ul>
-                        <div class="service-actions">
-                            <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-service">
-                                Appeler maintenant
-                            </a>
-                        </div>
-                        <a href="refoulement-egout/" class="lien-detail" aria-label="En savoir plus : Refoulement d'égout">En savoir plus</a>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <div class="service-image">
-                        <img loading="lazy" src="raccordement-egout.jpg" alt="Pose de conduites en tranchée">
-                        <div class="service-badge">DEVIS GRATUIT</div>
-                    </div>
-                    <div class="service-content">
-                        <h3><a href="raccordement-tout-a-l-egout/">Raccordement au tout-à-l'égout</a></h3>
-                        <p>Liaison de votre logement au réseau public, avec la bonne pente.</p>
-                        <p class="service-prix">À partir de <strong>2 000 € TTC</strong><span>Raccordement court, sans obstacle</span></p>
-                        <ul class="service-features">
-                            <li>
-                                Aide aux démarches
-                            </li>
-                            <li>
-                                Pluie et eaux usées séparées
-                            </li>
-                            <li>
-                                Contrôle avant remblai
-                            </li>
-                        </ul>
-                        <div class="service-actions">
-                            <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-service">
-                                Appeler maintenant
-                            </a>
-                        </div>
-                        <a href="raccordement-tout-a-l-egout/" class="lien-detail" aria-label="En savoir plus : Raccordement au tout-à-l'égout">En savoir plus</a>
-                    </div>
-                </div>
-            </div>
-            <div class="urgence-actions">
-                <a href="assainissement/" class="btn-outline-dark">Tout sur l'assainissement</a>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- CTA -->
-    <section class="cta-banner">
-        <div class="container cta-banner-inner">
-            <div class="cta-banner-text">
-                <strong>Une urgence à traiter maintenant ?</strong>
-                <span>Un artisan disponible répond en moins de 30 secondes, 24h/24 et 7j/7.</span>
-            </div>
-            <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-primary-orange">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                </svg>
-                07 56 96 27 46
-            </a>
-        </div>
-    </section>
-
-    <!-- PROCESSUS -->
-    <section class="process-section" id="processus">
-        <div class="container">
-            <div class="section-eyebrow">Comment ça marche</div>
-            <h2 class="section-title">Comment se passe l'intervention</h2>
-            <p class="section-subtitle">Une intervention simple, rapide et transparente en 4 étapes.</p>
-            <div class="process-grid">
-                <div class="process-item">
-                    <div class="process-number">1</div>
-                    <h4>Vous appelez</h4>
-                    <p>Contactez-nous 24h/24 par téléphone. Un conseiller répond en moins de 30 secondes, écoute votre situation et vous rassure immédiatement sur la marche à suivre, aucun standard automatique.</p>
-                    <div class="process-arrow">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </div>
-                </div>
-                <div class="process-item">
-                    <div class="process-number">2</div>
-                    <h4>Devis gratuit</h4>
-                    <p>Nous vous communiquons un tarif clair et transparent avant toute intervention, en fonction de votre situation. Vous décidez en toute connaissance de cause, sans engagement ni pression.</p>
-                    <div class="process-arrow">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </div>
-                </div>
-                <div class="process-item">
-                    <div class="process-number">3</div>
-                    <h4>Intervention rapide</h4>
-                    <p>Notre artisan agréé se déplace en 30 minutes maximum, où que vous soyez, avec le matériel nécessaire pour résoudre votre urgence dès le premier passage, sans dégâts inutiles.</p>
-                    <div class="process-arrow">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </div>
-                </div>
-                <div class="process-item">
-                    <div class="process-number">4</div>
-                    <h4>Travail garanti</h4>
-                    <p>Votre problème est résolu, la satisfaction est garantie et une facture détaillée vous est remise, compatible avec votre assurance si besoin d'un remboursement.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ZONES D'INTERVENTION -->
-    <section class="zones-section" id="zones">
-        <div class="container">
-            <h2 class="section-title">Votre plombier en Haute-Savoie, secteur par secteur</h2>
-            <p class="section-subtitle">Choisissez votre ville pour voir nos services près de chez vous. L'heure d'arrivée vous est donnée au téléphone.</p>
-            <div class="secteurs">
-                <article class="secteur">
-                    <h3>Annecy, le lac et l'Albanais</h3>
-                    <p>Près des canaux et du lac, les caves sont humides et les immeubles anciens. Sur les hauteurs, c'est la pression de l'eau qui fatigue les joints. Dites-nous où vous êtes, le matériel suit.</p>
-                    <ul><li><a href="plombier-annecy/">Annecy</a></li><li><a href="plombier-cran-gevrier/">Cran-Gevrier</a></li><li><a href="plombier-faverges-seythenex/">Faverges-Seythenex</a></li><li><a href="plombier-rumilly/">Rumilly</a></li></ul>
-                </article>
-                <article class="secteur">
-                    <h3>Le Léman et la frontière</h3>
-                    <p>Dans les immeubles d'Annemasse et de Gaillard, une fuite touche vite le voisin du dessous. À Thonon, le calcaire use les chauffe-eau. Coupez l'eau, puis appelez.</p>
-                    <ul><li><a href="plombier-annemasse/">Annemasse</a></li><li><a href="plombier-gaillard/">Gaillard</a></li><li><a href="plombier-thonon-les-bains/">Thonon-les-Bains</a></li></ul>
-                </article>
-                <article class="secteur">
-                    <h3>La vallée de l'Arve</h3>
-                    <p>Le gel reste la première menace pour les tuyaux des garages et des combles. Si vous arrivez dans un logement resté froid, ouvrez l'eau doucement et faites le tour des pièces.</p>
-                    <ul><li><a href="plombier-bonneville/">Bonneville</a></li><li><a href="plombier-cluses/">Cluses</a></li><li><a href="plombier-sallanches/">Sallanches</a></li></ul>
-                </article>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- CTA -->
-    <section class="cta-banner">
-        <div class="container cta-banner-inner">
-            <div class="cta-banner-text">
-                <strong>Toujours dans votre secteur</strong>
-                <span>Nos équipes interviennent partout dans la zone, jour et nuit.</span>
-            </div>
-            <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-primary-orange">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                </svg>
-                07 56 96 27 46
-            </a>
-        </div>
-    </section>
-
-    <!-- GALERIE / REALISATIONS -->
-    <section class="gallery-section" id="realisations">
-        <div class="container">
-            <div class="section-eyebrow">Nos réalisations</div>
-            <h2 class="section-title">Des interventions de qualité</h2>
-            <p class="section-subtitle">Un aperçu de nos dernières interventions et installations réalisées sur le terrain.</p>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img loading="lazy" src="canalisation Boucheé.jpg" alt="Débouchage de canalisation réalisé" onerror="this.style.display='none';">
-                    <div class="gallery-caption">Débouchage de canalisation</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" src="Fuite d'eau.jpg" alt="Réparation de fuite réalisée" onerror="this.style.display='none';">
-                    <div class="gallery-caption">Réparation de fuite d'eau</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" src="chauffe eau en panne.jpg" alt="Remplacement de chauffe-eau réalisé" onerror="this.style.display='none';">
-                    <div class="gallery-caption">Remplacement de chauffe-eau</div>
-                </div>
-                <div class="gallery-item">
-                    <img loading="lazy" src="wc boucheé.jpg" alt="Installation sanitaire réalisée" onerror="this.style.display='none';">
-                    <div class="gallery-caption">Installation sanitaire</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-    <!-- CTA -->
-    <section class="cta-banner">
-        <div class="container cta-banner-inner">
-            <div class="cta-banner-text">
-                <strong>Une question, un doute ?</strong>
-                <span>Appelez-nous, le devis est gratuit et sans engagement.</span>
-            </div>
-            <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-primary-orange">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                </svg>
-                07 56 96 27 46
-            </a>
-        </div>
+            </div></div>
+        <div class="container agr"><p>Agréé par les principales assurances</p><ul><li><img loading="lazy" src="Axa.jpeg" alt="AXA"></li><li><img loading="lazy" src="allianze.png" alt="Allianz"></li><li><img loading="lazy" src="Groupama.png" alt="Groupama"></li><li><img loading="lazy" src="Generali.png" alt="Generali"></li><li><img loading="lazy" src="Matmut.png" alt="Matmut"></li><li><img loading="lazy" src="Maaf.png" alt="MAAF"></li><li><img loading="lazy" src="Maif.png" alt="MAIF"></li><li><img loading="lazy" src="macif.png" alt="Macif"></li></ul></div>
     </section>
 
     <!-- FAQ -->
@@ -1536,123 +1194,16 @@ elem.appendChild(script);
         </div>
     </section>
 
-    <!-- URGENCE DETAIL -->
-    <section class="urgence-detail-section">
-        <div class="container">
-            <div class="urgence-detail-grid">
-                <div class="urgence-detail-content">
-                    <div class="urgence-detail-tag">Plombier d'urgence 24h/24</div>
-                    <h2 class="urgence-detail-title">Fuite d'eau en <span class="nb">Haute-Savoie</span> ? Plombier d'urgence en 30 min</h2>
-                    <p class="urgence-detail-text">Respirez, on s'occupe de tout. Un plombier qualifié se déplace chez vous, devis établi sur place avant toute intervention, votre dépannage plomberie résolu sans surprise.</p>
-
-                    <div class="urgence-info-rows">
-                        <div class="urgence-info-row">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                            <div>
-                                <strong>30 min chrono</strong>
-                                <span>Intervention rapide garantie</span>
-                            </div>
-                        </div>
-                        <div class="urgence-info-row">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                            <div>
-                                <strong>24h/24, 7j/7</strong>
-                                <span>Nuit, week-end, jours fériés</span>
-                            </div>
-                        </div>
-                        <div class="urgence-info-row">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                            <div>
-                                <strong>Tarif transparent</strong>
-                                <span>Devis annoncé avant déplacement</span>
-                            </div>
-                        </div>
-                        <div class="urgence-info-row">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 11l3 3L22 4"/></svg>
-                            <div>
-                                <strong>Zone d'intervention</strong>
-                                <span>Toute la Haute-Savoie (74)</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <h3 class="urgence-situations-title">Vos situations d'urgence plomberie</h3>
-                    <ul class="urgence-situations-list">
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
-                            <span><strong>Fuite d'eau</strong>, stoppée en urgence</span>
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
-                            <span><strong>Canalisation bouchée</strong>, débouchage rapide</span>
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
-                            <span><strong>Chauffe-eau en panne</strong>, réparation ou remplacement</span>
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
-                            <span><strong>Dégât des eaux</strong>, sécurisation immédiate</span>
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
-                            <span><strong>Robinet ou chasse d'eau qui fuit</strong>, réparation rapide</span>
-                        </li>
-                    </ul>
-
-                    <div class="urgence-detail-cta-row">
-                        <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-primary-orange">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                            </svg>
-                            07 56 96 27 46
-                        </a>
-                        <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="btn-outline-dark">
-                            Devis gratuit par téléphone
-                        </a>
-                    </div>
-                    <div class="urgence-detail-trust">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
-                        Sans engagement - Devis avant travaux - Disponible 24h/24
-                    </div>
-                </div>
-
-                <div class="urgence-detail-image-wrap">
-                    <img loading="lazy" src="Fuite d'eau.jpg" alt="Plombier accueilli par des clients rassurés" onerror="this.parentElement.classList.add('why-image-fallback');">
-                    <div class="urgence-detail-float-badge">
-                        <strong>30'</strong>
-                        <span>Intervention<br>garantie</span>
-                    </div>
-                </div>
+    <!-- APPEL FINAL -->
+    <section class="fin">
+        <div class="container fin-grille">
+            <div>
+                <h2>Une fuite en Haute-Savoie ?</h2>
+                <p>Dites-nous ce qui se passe et où vous êtes. Vous saurez tout de suite combien cela coûte et quand l'artisan arrive.</p>
             </div>
-        </div>
-    </section>
-
-    <!-- MARQUES DE SERRURES -->
-    <section class="brands-section">
-        <div class="container">
-            <p class="brands-title">Toutes les marques de sanitaires et chauffe-eau, même les plus rares</p>
-            <div class="marquee-container brands-marquee-container">
-                <div class="marquee">
-                    <span class="brand-pill">GROHE</span>
-                    <span class="brand-pill">GEBERIT</span>
-                    <span class="brand-pill">SAUNIER DUVAL</span>
-                    <span class="brand-pill">ATLANTIC</span>
-                    <span class="brand-pill">DE DIETRICH</span>
-                    <span class="brand-pill">CHAFFOTEAUX</span>
-                    <span class="brand-pill">ARISTON</span>
-                    <span class="brand-pill">JACOB DELAFON</span>
-                    <!-- Répétition -->
-                    <span class="brand-pill">GROHE</span>
-                    <span class="brand-pill">GEBERIT</span>
-                    <span class="brand-pill">SAUNIER DUVAL</span>
-                    <span class="brand-pill">ATLANTIC</span>
-                    <span class="brand-pill">DE DIETRICH</span>
-                    <span class="brand-pill">CHAFFOTEAUX</span>
-                    <span class="brand-pill">ARISTON</span>
-                    <span class="brand-pill">JACOB DELAFON</span>
-                </div>
-            </div>
+            <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="fin-tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg><span>07 56 96 27 46</span></a>
         </div>
     </section>
 
@@ -1677,10 +1228,10 @@ elem.appendChild(script);
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                         </svg>
-                        Nous Contacter
+                        Nous contacter
                     </h4>
                     <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');">07 56 96 27 46</a>
-                    <p>Appel gratuit sans engagement</p>
+                    <p>Devis gratuit, sans engagement</p>
                     <p>Disponible 24h/24</p>
                 </div>
                 <div class="footer-section">
@@ -1688,7 +1239,7 @@ elem.appendChild(script);
                         <svg viewBox="0 0 24 24" fill="currentColor">
                             <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
                         </svg>
-                        Nos Services
+                        Nos services
                     </h4>
                     <a href="urgence-plombier/">Urgence 24h/24</a>
                     <a href="debouchage-canalisation/">Débouchage de canalisation</a>
@@ -1699,21 +1250,22 @@ elem.appendChild(script);
                     <a href="installation-sanitaire/">Installation sanitaire</a>
                     <a href="assainissement/">Assainissement</a>
                 </div>
-                <div class="footer-section">
-                    <h4>
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                        </svg>
-                        Nos Garanties
-                    </h4>
-                    <p>Devis gratuit</p>
-                    <p>Sans dégâts</p>
-                    <p>Agréé assurances</p>
-                    <p>Satisfaction garantie</p>
+                <div class="footer-section footer-villes">
+                    <h4>Nos villes</h4>
+                    <a href="plombier-annecy/">Annecy</a>
+                    <a href="plombier-cran-gevrier/">Cran-Gevrier</a>
+                    <a href="plombier-faverges-seythenex/">Faverges-Seythenex</a>
+                    <a href="plombier-rumilly/">Rumilly</a>
+                    <a href="plombier-annemasse/">Annemasse</a>
+                    <a href="plombier-gaillard/">Gaillard</a>
+                    <a href="plombier-thonon-les-bains/">Thonon-les-Bains</a>
+                    <a href="plombier-bonneville/">Bonneville</a>
+                    <a href="plombier-cluses/">Cluses</a>
+                    <a href="plombier-sallanches/">Sallanches</a>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Atlas Artisans - Tous droits réservés</p>
+                <p>&copy; 2027 Atlas Artisans - Tous droits réservés</p>
             </div>
         </div>
     </footer>
@@ -1799,6 +1351,14 @@ elem.appendChild(script);
             }
             window.addEventListener('scroll', animateCounters);
             animateCounters();
+
+            // Carte : la ville survolée s'allume
+            document.querySelectorAll('.secteur a[data-v]').forEach(a => {
+                const g = document.querySelector('.carte [data-v="' + a.dataset.v + '"]');
+                if (!g) return;
+                ['pointerenter', 'focus'].forEach(t => a.addEventListener(t, () => { g.parentNode.append(g); g.classList.add('on'); }));
+                ['pointerleave', 'blur'].forEach(t => a.addEventListener(t, () => g.classList.remove('on')));
+            });
 
             // Barre d'appel : cachée tant que le bouton d'accueil est à l'écran
             const callBar = document.querySelector('.mobile-call-bar');
