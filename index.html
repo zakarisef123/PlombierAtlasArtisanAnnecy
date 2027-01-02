@@ -69,7 +69,7 @@
         "telephone": "0756962746",
         "openingHours": "Mo-Su 00:00-23:59",
         "priceRange": "€€",
-        "areaServed": ["Annecy", "Annemasse", "Thonon-les-Bains", "Cluses", "Sallanches", "Rumilly", "Bonneville", "Faverges-Seythenex", "Gaillard", "Cran-Gevrier"]
+        "areaServed": ["Haute-Savoie", "Annecy", "Cran-Gevrier", "Faverges-Seythenex", "Rumilly", "Annemasse", "Gaillard", "Thonon-les-Bains", "Bonneville", "Cluses", "Sallanches"]
     }
     </script>
 
@@ -570,6 +570,15 @@
         .service-prix strong { font-size: 1.1875rem; font-weight: 700; color: var(--primary); white-space: nowrap; }
         .service-prix span { display: block; margin-top: 2px; font-size: .9375rem; color: var(--text-light); }
         .prix-note { margin-top: 24px; max-width: 78ch; font-size: .9688rem; line-height: 1.55; color: var(--text-light); }
+
+        /* SECTEURS */
+        .secteurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: clamp(28px, 4vw, 48px); }
+        .secteur { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; padding: clamp(20px, 2.4vw, 32px); border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+        .secteur h3 { font-size: 1.375rem; line-height: 1.2; color: var(--primary); text-wrap: balance; }
+        .secteur p { margin: 12px 0 20px; color: var(--text-light); }
+        .secteur ul { display: flex; flex-wrap: wrap; gap: 0 20px; align-content: start; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--border); list-style: none; }
+        .secteur li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+        @media (hover: hover) { .secteur li a:hover { color: var(--accent-ink); } }
     </style>
     <script type="speculationrules">
     {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\?*"}}]},"eagerness":"moderate"}]}
@@ -692,7 +701,7 @@ elem.appendChild(script);
         <img src="Plombier Agree.jpg" alt="Plombier professionnel en intervention" class="hero-bg-image" fetchpriority="high" onerror="this.style.display='none';">
         <div class="hero-content">
             <h1>Plombier d'urgence en <span class="nb">Haute-Savoie</span> 24h/24</h1>
-            <p>Un artisan vous répond au téléphone en moins de 30 secondes et intervient chez vous en Haute-Savoie (74) en 30 minutes maximum. Devis clair annoncé avant tout déplacement, aucune mauvaise surprise sur la facture.</p>
+            <p>D'Annecy à Sallanches, du Léman à l'Albanais, un artisan vous répond en moins de 30 secondes, jour et nuit. Vous connaissez le prix avant le déplacement, et il figure sur la facture.</p>
             <div class="hero-badges">
                 <div class="badge">
                     <svg viewBox="0 0 24 24" fill="currentColor">
@@ -848,22 +857,22 @@ elem.appendChild(script);
             <div class="stats-grid">
                 <div class="stat-item">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    <span class="stat-number" data-count="15">0</span>
+                    <span class="stat-number" data-count="15">15</span>
                     <div class="stat-label">Ans d'expérience</div>
                 </div>
                 <div class="stat-item">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <span class="stat-number" data-count="8500">0</span>
+                    <span class="stat-number" data-count="8500">8 500</span>
                     <div class="stat-label">Interventions réalisées</div>
                 </div>
                 <div class="stat-item">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                    <span class="stat-number" data-count="98">0</span>
+                    <span class="stat-number" data-count="98">98</span>
                     <div class="stat-label">Clients satisfaits</div>
                 </div>
                 <div class="stat-item">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                    <span class="stat-number" data-count="30">0</span>
+                    <span class="stat-number" data-count="30">30</span>
                     <div class="stat-label">Intervention maximum</div>
                 </div>
             </div>
@@ -962,7 +971,7 @@ elem.appendChild(script);
 
             <div class="contact-methods">
                 <div class="contact-methods-text">
-                    <h3>Besoin de nous joindre? C'est immédiat.</h3>
+                    <h3>Besoin de nous joindre ? C'est immédiat.</h3>
                     <p>Pas de standard, pas d'attente : un vrai conseiller vous répond directement par téléphone.</p>
                 </div>
                 <a href="tel:0756962746" onclick="return gtag_report_conversion('tel:0756962746');" class="contact-method-single">
@@ -1368,105 +1377,27 @@ elem.appendChild(script);
         </div>
     </section>
 
-    <!-- AVANTAGES -->
-    <section class="avantages-section">
-        <div class="container">
-            <div class="section-eyebrow">Nos engagements</div>
-            <h2 class="section-title">Pourquoi choisir nos services ?</h2>
-            <div class="avantages-grid">
-                <div class="avantage-item">
-                    <svg class="avantage-icon" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
-                        <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                    </svg>
-                    <h4>Intervention Rapide</h4>
-                    <p>30 minutes maximum garanties en zone urbaine et périurbaine</p>
-                </div>
-                <div class="avantage-item">
-                    <svg class="avantage-icon" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
-                        <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-                    </svg>
-                    <h4>Devis Gratuit</h4>
-                    <p>Tarification transparente sans frais cachés</p>
-                </div>
-                <div class="avantage-item">
-                    <svg class="avantage-icon" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                    </svg>
-                    <h4>Agréé Assurances</h4>
-                    <p>Intervention couverte par votre contrat d'assurance</p>
-                </div>
-                <div class="avantage-item">
-                    <svg class="avantage-icon" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                    </svg>
-                    <h4>Sans Dégâts</h4>
-                    <p>Techniques professionnelles reconnues et éprouvées</p>
-                </div>
-                <div class="avantage-item">
-                    <svg class="avantage-icon" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
-                        <path d="M9 11l3 3L22 4"/>
-                    </svg>
-                    <h4>Travail Garanti</h4>
-                    <p>Satisfaction 100% garantie sur tous nos travaux</p>
-                </div>
-                <div class="avantage-item">
-                    <svg class="avantage-icon" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-                    </svg>
-                    <h4>24h/24 - 7j/7</h4>
-                    <p>Dépannage d'urgence jour et nuit</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- ZONES D'INTERVENTION -->
     <section class="zones-section" id="zones">
         <div class="container">
-            <div class="section-eyebrow">Zone d'intervention</div>
-            <h2 class="section-title">Nous intervenons dans toute la Haute-Savoie</h2>
-            <p class="section-subtitle">Nos plombiers dépanneurs se déplacent en 30 minutes maximum dans toute la Haute-Savoie (74), jour et nuit.</p>
-            <div class="zones-grid">
-                <a href="plombier-annecy/" class="zone-card">
-                    <span class="zone-dept">74</span>
-                    <span class="zone-city">Annecy</span>
-                </a>
-                <a href="plombier-annemasse/" class="zone-card">
-                    <span class="zone-dept">74</span>
-                    <span class="zone-city">Annemasse</span>
-                </a>
-                <a href="plombier-thonon-les-bains/" class="zone-card">
-                    <span class="zone-dept">74</span>
-                    <span class="zone-city">Thonon-les-Bains</span>
-                </a>
-                <a href="plombier-cluses/" class="zone-card">
-                    <span class="zone-dept">74</span>
-                    <span class="zone-city">Cluses</span>
-                </a>
-                <a href="plombier-sallanches/" class="zone-card">
-                    <span class="zone-dept">74</span>
-                    <span class="zone-city">Sallanches</span>
-                </a>
-                <a href="plombier-rumilly/" class="zone-card">
-                    <span class="zone-dept">74</span>
-                    <span class="zone-city">Rumilly</span>
-                </a>
-                <a href="plombier-bonneville/" class="zone-card">
-                    <span class="zone-dept">74</span>
-                    <span class="zone-city">Bonneville</span>
-                </a>
-                <a href="plombier-faverges-seythenex/" class="zone-card">
-                    <span class="zone-dept">74</span>
-                    <span class="zone-city">Faverges-Seythenex</span>
-                </a>
-                <a href="plombier-gaillard/" class="zone-card">
-                    <span class="zone-dept">74</span>
-                    <span class="zone-city">Gaillard</span>
-                </a>
-                <a href="plombier-cran-gevrier/" class="zone-card">
-                    <span class="zone-dept">74</span>
-                    <span class="zone-city">Cran-Gevrier</span>
-                </a>
+            <h2 class="section-title">Votre plombier en Haute-Savoie, secteur par secteur</h2>
+            <p class="section-subtitle">Choisissez votre ville pour voir nos services près de chez vous. L'heure d'arrivée vous est donnée au téléphone.</p>
+            <div class="secteurs">
+                <article class="secteur">
+                    <h3>Annecy, le lac et l'Albanais</h3>
+                    <p>Près des canaux et du lac, les caves sont humides et les immeubles anciens. Sur les hauteurs, c'est la pression de l'eau qui fatigue les joints. Dites-nous où vous êtes, le matériel suit.</p>
+                    <ul><li><a href="plombier-annecy/">Annecy</a></li><li><a href="plombier-cran-gevrier/">Cran-Gevrier</a></li><li><a href="plombier-faverges-seythenex/">Faverges-Seythenex</a></li><li><a href="plombier-rumilly/">Rumilly</a></li></ul>
+                </article>
+                <article class="secteur">
+                    <h3>Le Léman et la frontière</h3>
+                    <p>Dans les immeubles d'Annemasse et de Gaillard, une fuite touche vite le voisin du dessous. À Thonon, le calcaire use les chauffe-eau. Coupez l'eau, puis appelez.</p>
+                    <ul><li><a href="plombier-annemasse/">Annemasse</a></li><li><a href="plombier-gaillard/">Gaillard</a></li><li><a href="plombier-thonon-les-bains/">Thonon-les-Bains</a></li></ul>
+                </article>
+                <article class="secteur">
+                    <h3>La vallée de l'Arve</h3>
+                    <p>Le gel reste la première menace pour les tuyaux des garages et des combles. Si vous arrivez dans un logement resté froid, ouvrez l'eau doucement et faites le tour des pièces.</p>
+                    <ul><li><a href="plombier-bonneville/">Bonneville</a></li><li><a href="plombier-cluses/">Cluses</a></li><li><a href="plombier-sallanches/">Sallanches</a></li></ul>
+                </article>
             </div>
         </div>
     </section>
@@ -1540,8 +1471,16 @@ elem.appendChild(script);
             <h2 class="section-title">Questions fréquentes</h2>
             <div class="faq-list">
                 <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">Un tuyau a gelé, que faire avant votre arrivée ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                    <div class="faq-answer"><p>Fermez l'arrivée d'eau générale et ouvrez le robinet le plus proche. Réchauffez doucement avec un sèche-cheveux, jamais avec une flamme. Surveillez le dégel : c'est à ce moment que la fuite apparaît.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">Comment protéger un logement fermé l'hiver ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                    <div class="faq-answer"><p>Coupez l'eau au compteur, videz les tuyaux et laissez un chauffage hors-gel. Demandez aussi à un voisin de passer après une forte gelée.</p></div>
+                </div>
+                <div class="faq-item">
                     <button class="faq-question" aria-expanded="false">
-                        Combien de temps faut-il pour une intervention d'urgence?
+                        Combien de temps faut-il pour une intervention d'urgence ?
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                     </button>
                     <div class="faq-answer">
@@ -1550,16 +1489,16 @@ elem.appendChild(script);
                 </div>
                 <div class="faq-item">
                     <button class="faq-question" aria-expanded="false">
-                        Est-il facile de vous joindre en cas d'urgence?
+                        Est-il facile de vous joindre en cas d'urgence ?
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                     </button>
                     <div class="faq-answer">
-                        <p>Oui. Un seul numéro à retenir, décroché par un véritable conseiller en moins de 30 secondes, sans standard automatique ni attente. Vous pouvez aussi nous écrire par SMS ou email si votre besoin n'est pas urgent.</p>
+                        <p>Oui. Un seul numéro à retenir, décroché par un véritable conseiller en moins de 30 secondes, sans standard automatique ni attente. Vous pouvez aussi nous écrire par SMS si votre besoin n'est pas urgent.</p>
                     </div>
                 </div>
                 <div class="faq-item">
                     <button class="faq-question" aria-expanded="false">
-                        Le devis est-il vraiment gratuit et sans engagement?
+                        Le devis est-il vraiment gratuit et sans engagement ?
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                     </button>
                     <div class="faq-answer">
@@ -1568,7 +1507,7 @@ elem.appendChild(script);
                 </div>
                 <div class="faq-item">
                     <button class="faq-question" aria-expanded="false">
-                        Mon assurance habitation peut-elle prendre en charge l'intervention?
+                        Mon assurance habitation peut-elle prendre en charge l'intervention ?
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                     </button>
                     <div class="faq-answer">
@@ -1577,7 +1516,7 @@ elem.appendChild(script);
                 </div>
                 <div class="faq-item">
                     <button class="faq-question" aria-expanded="false">
-                        Intervenez-vous sans casser mes carrelages ou cloisons?
+                        Intervenez-vous sans casser mes carrelages ou cloisons ?
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                     </button>
                     <div class="faq-answer">
@@ -1586,7 +1525,7 @@ elem.appendChild(script);
                 </div>
                 <div class="faq-item">
                     <button class="faq-question" aria-expanded="false">
-                        Proposez-vous une garantie sur vos interventions?
+                        Proposez-vous une garantie sur vos interventions ?
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                     </button>
                     <div class="faq-answer">
@@ -1852,7 +1791,7 @@ elem.appendChild(script);
                             const progress = Math.min((now - start) / duration, 1);
                             el.textContent = Math.floor(progress * target);
                             if (progress < 1) requestAnimationFrame(step);
-                            else el.textContent = target;
+                            else el.textContent = target.toLocaleString('fr-FR');
                         }
                         requestAnimationFrame(step);
                     });
